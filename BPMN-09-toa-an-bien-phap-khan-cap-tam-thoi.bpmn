@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_09" name="BPMN 09. Tòa án khu vực: quyết định, hủy bỏ BPKCTT" targetNamespace="http://vks.gov.vn/tskkt">
+<bpmn:collaboration id="Collab_09">
+<bpmn:documentation>BPMN 09. Tòa án khu vực: quyết định, hủy bỏ BPKCTT. Căn cứ NQ 61/2026/QH16 và dự thảo TTLT ngày 23.12.2026.</bpmn:documentation>
+<bpmn:participant id="Pool_09_VKS" name="VIỆN KIỂM SÁT CÓ THẨM QUYỀN KHỞI KIỆN" />
+<bpmn:participant id="Pool_09_P" name="TÒA ÁN KHU VỰC" processRef="Process_09_P" />
+<bpmn:participant id="Pool_09_HS" name="CƠ QUAN ĐỀ NGHỊ, NGƯỜI CÓ TÀI SẢN, NƠI QUẢN LÝ TÀI SẢN" />
+<bpmn:participant id="Pool_09_THA" name="CƠ QUAN THI HÀNH ÁN DÂN SỰ" />
+<bpmn:messageFlow id="Msg_VKS_s1_09" sourceRef="Pool_09_VKS" targetRef="N09_s1" />
+<bpmn:messageFlow id="Msg_b2_VKS_09" name="QĐ áp dụng" sourceRef="N09_b2" targetRef="Pool_09_VKS" />
+<bpmn:messageFlow id="Msg_b2_HS_09" name="QĐ áp dụng" sourceRef="N09_b2" targetRef="Pool_09_HS" />
+<bpmn:messageFlow id="Msg_b3_THA_09" name="QĐ áp dụng" sourceRef="N09_b3" targetRef="Pool_09_THA" />
+<bpmn:messageFlow id="Msg_b4_VKS_09" name="Thông báo" sourceRef="N09_b4" targetRef="Pool_09_VKS" />
+<bpmn:messageFlow id="Msg_VKS_m1_09" name="Kiến nghị" sourceRef="Pool_09_VKS" targetRef="N09_m1" />
+<bpmn:messageFlow id="Msg_VKS_s2_09" sourceRef="Pool_09_VKS" targetRef="N09_s2" />
+<bpmn:messageFlow id="Msg_b5_HS_09" name="QĐ hủy bỏ" sourceRef="N09_b5" targetRef="Pool_09_HS" />
+<bpmn:textAnnotation id="Legend_09_0"><bpmn:text>Màu cam (C): thiếu bước hoặc thiếu biểu mẫu, đề xuất bổ sung</bpmn:text></bpmn:textAnnotation>
+<bpmn:textAnnotation id="Legend_09_1"><bpmn:text>Màu đỏ (Đ): quy định của dự thảo chưa phù hợp</bpmn:text></bpmn:textAnnotation>
+<bpmn:textAnnotation id="Legend_09_2"><bpmn:text>Mẫu ghi "(mới)": số đề xuất, chưa có trong danh mục 16 mẫu TSKKT</bpmn:text></bpmn:textAnnotation>
+</bpmn:collaboration>
+<bpmn:process id="Process_09_P" name="TÒA ÁN KHU VỰC" isExecutable="false">
+<bpmn:laneSet id="LS_09_P">
+<bpmn:lane id="Lane_09_a" name="Chánh án">
+<bpmn:flowNodeRef>N09_s1</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>N09_a1</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>N09_b4</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>N09_w</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>N09_m1</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>N09_m2</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>N09_a2</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>N09_g2</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>N09_e2</bpmn:flowNodeRef>
+</bpmn:lane>
+<bpmn:lane id="Lane_09_b" name="Thẩm phán được phân công">
+<bpmn:flowNodeRef>N09_b1</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>N09_g1</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>N09_b2</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>N09_b3</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>N09_e1</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>N09_s2</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>N09_b5</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>N09_e3</bpmn:flowNodeRef>
+</bpmn:lane>
+</bpmn:laneSet>
+<bpmn:startEvent id="N09_s1" name="Đề nghị áp dụng BPKCTT (Mẫu 08)"><bpmn:outgoing>F_s1_a1_09</bpmn:outgoing><bpmn:messageEventDefinition id="N09_s1_def" /></bpmn:startEvent>
+<bpmn:userTask id="N09_a1" name="Phân công Thẩm phán (Đ.17 k3)"><bpmn:incoming>F_s1_a1_09</bpmn:incoming><bpmn:outgoing>F_a1_b1_09</bpmn:outgoing></bpmn:userTask>
+<bpmn:userTask id="N09_b1" name="Xem xét trong 48 giờ kể từ khi nhận đề nghị (Đ.17 k3)"><bpmn:incoming>F_a1_b1_09</bpmn:incoming><bpmn:outgoing>F_b1_g1_09</bpmn:outgoing></bpmn:userTask>
+<bpmn:exclusiveGateway id="N09_g1" name="Chấp nhận?"><bpmn:incoming>F_b1_g1_09</bpmn:incoming><bpmn:outgoing>F_g1_b2_09</bpmn:outgoing><bpmn:outgoing>F_g1_b4_09</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:sendTask id="N09_b2" name="Ra QĐ áp dụng BPKCTT, gửi ngay các bên (Đ.17 k3)"><bpmn:incoming>F_g1_b2_09</bpmn:incoming><bpmn:incoming>F_g2_b2_09</bpmn:incoming><bpmn:outgoing>F_b2_b3_09</bpmn:outgoing></bpmn:sendTask>
+<bpmn:sendTask id="N09_b3" name="[C6] Gửi cơ quan THADS để thi hành ngay (BLTTDS Đ.139)"><bpmn:documentation>C6. Cần gửi quyết định áp dụng BPKCTT cho cơ quan THADS và ra quyết định thi hành ngay (BLTTDS Đ.139; Luật THADS 2025 Đ.33 k3b). TT Đ.17 k3 không liệt kê cơ quan THADS.</bpmn:documentation><bpmn:incoming>F_b2_b3_09</bpmn:incoming><bpmn:outgoing>F_b3_e1_09</bpmn:outgoing></bpmn:sendTask>
+<bpmn:endEvent id="N09_e1" name="BPKCTT có hiệu lực"><bpmn:incoming>F_b3_e1_09</bpmn:incoming></bpmn:endEvent>
+<bpmn:sendTask id="N09_b4" name="Thông báo không chấp nhận, nêu rõ lý do (Đ.17 k3)"><bpmn:incoming>F_g1_b4_09</bpmn:incoming><bpmn:outgoing>F_b4_w_09</bpmn:outgoing></bpmn:sendTask>
+<bpmn:eventBasedGateway id="N09_w" name="Chờ kiến nghị của VKS"><bpmn:incoming>F_b4_w_09</bpmn:incoming><bpmn:outgoing>F_w_m1_09</bpmn:outgoing><bpmn:outgoing>F_w_m2_09</bpmn:outgoing></bpmn:eventBasedGateway>
+<bpmn:intermediateCatchEvent id="N09_m1" name="VKS kiến nghị"><bpmn:incoming>F_w_m1_09</bpmn:incoming><bpmn:outgoing>F_m1_a2_09</bpmn:outgoing><bpmn:messageEventDefinition id="N09_m1_def" /></bpmn:intermediateCatchEvent>
+<bpmn:intermediateCatchEvent id="N09_m2" name="Quá 03 ngày làm việc"><bpmn:incoming>F_w_m2_09</bpmn:incoming><bpmn:outgoing>F_m2_e2_09</bpmn:outgoing><bpmn:timerEventDefinition id="N09_m2_def" /></bpmn:intermediateCatchEvent>
+<bpmn:userTask id="N09_a2" name="[C7] Giải quyết kiến nghị trong 03 ngày làm việc (BLTTDS Đ.141)"><bpmn:documentation>C7. Đ.17 k3, k4 chưa dự liệu khi Tòa án không chấp nhận: quyền kiến nghị trong 03 ngày làm việc (BLTTDS Đ.140, 141) và thời điểm hết duy trì kê biên.</bpmn:documentation><bpmn:incoming>F_m1_a2_09</bpmn:incoming><bpmn:outgoing>F_a2_g2_09</bpmn:outgoing></bpmn:userTask>
+<bpmn:exclusiveGateway id="N09_g2" name="Chấp nhận kiến nghị?"><bpmn:incoming>F_a2_g2_09</bpmn:incoming><bpmn:outgoing>F_g2_b2_09</bpmn:outgoing><bpmn:outgoing>F_g2_e2_09</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:endEvent id="N09_e2" name="Không áp dụng BPKCTT"><bpmn:incoming>F_m2_e2_09</bpmn:incoming><bpmn:incoming>F_g2_e2_09</bpmn:incoming></bpmn:endEvent>
+<bpmn:startEvent id="N09_s2" name="Đề nghị hủy bỏ BPKCTT (Mẫu 08)"><bpmn:outgoing>F_s2_b5_09</bpmn:outgoing><bpmn:messageEventDefinition id="N09_s2_def" /></bpmn:startEvent>
+<bpmn:userTask id="N09_b5" name="[C8] Xem xét, hủy bỏ BPKCTT khi hết căn cứ hoặc hết hạn (Đ.18 k2; BLTTDS Đ.138)"><bpmn:documentation>C8. Chưa có thời hạn của BPKCTT trước khởi kiện và thủ tục hủy bỏ khi ra Mẫu 03, đình chỉ xem xét hoặc hết hạn không khởi kiện. Đ.18 k2 mới nêu: không khởi kiện, rút toàn bộ, không còn cần thiết.</bpmn:documentation><bpmn:incoming>F_s2_b5_09</bpmn:incoming><bpmn:outgoing>F_b5_e3_09</bpmn:outgoing></bpmn:userTask>
+<bpmn:endEvent id="N09_e3" name="Đã hủy bỏ BPKCTT"><bpmn:incoming>F_b5_e3_09</bpmn:incoming></bpmn:endEvent>
+<bpmn:sequenceFlow id="F_s1_a1_09" sourceRef="N09_s1" targetRef="N09_a1" />
+<bpmn:sequenceFlow id="F_a1_b1_09" sourceRef="N09_a1" targetRef="N09_b1" />
+<bpmn:sequenceFlow id="F_b1_g1_09" sourceRef="N09_b1" targetRef="N09_g1" />
+<bpmn:sequenceFlow id="F_g1_b2_09" name="Có" sourceRef="N09_g1" targetRef="N09_b2" />
+<bpmn:sequenceFlow id="F_g1_b4_09" name="Không" sourceRef="N09_g1" targetRef="N09_b4" />
+<bpmn:sequenceFlow id="F_b2_b3_09" sourceRef="N09_b2" targetRef="N09_b3" />
+<bpmn:sequenceFlow id="F_b3_e1_09" sourceRef="N09_b3" targetRef="N09_e1" />
+<bpmn:sequenceFlow id="F_b4_w_09" sourceRef="N09_b4" targetRef="N09_w" />
+<bpmn:sequenceFlow id="F_w_m1_09" sourceRef="N09_w" targetRef="N09_m1" />
+<bpmn:sequenceFlow id="F_m1_a2_09" sourceRef="N09_m1" targetRef="N09_a2" />
+<bpmn:sequenceFlow id="F_a2_g2_09" sourceRef="N09_a2" targetRef="N09_g2" />
+<bpmn:sequenceFlow id="F_w_m2_09" sourceRef="N09_w" targetRef="N09_m2" />
+<bpmn:sequenceFlow id="F_m2_e2_09" sourceRef="N09_m2" targetRef="N09_e2" />
+<bpmn:sequenceFlow id="F_g2_b2_09" name="Có" sourceRef="N09_g2" targetRef="N09_b2" />
+<bpmn:sequenceFlow id="F_g2_e2_09" name="Không" sourceRef="N09_g2" targetRef="N09_e2" />
+<bpmn:sequenceFlow id="F_s2_b5_09" sourceRef="N09_s2" targetRef="N09_b5" />
+<bpmn:sequenceFlow id="F_b5_e3_09" sourceRef="N09_b5" targetRef="N09_e3" />
+</bpmn:process>
+<bpmndi:BPMNDiagram id="Diagram_09" name="BPMN 09. Tòa án khu vực: quyết định, hủy bỏ BPKCTT"><bpmndi:BPMNPlane id="Plane_09" bpmnElement="Collab_09">
+<bpmndi:BPMNShape id="Pool_09_VKS_di" bpmnElement="Pool_09_VKS" isHorizontal="true"><dc:Bounds x="160" y="90" width="2428" height="54" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Pool_09_P_di" bpmnElement="Pool_09_P" isHorizontal="true"><dc:Bounds x="160" y="208" width="2428" height="704" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Lane_09_a_di" bpmnElement="Lane_09_a" isHorizontal="true"><dc:Bounds x="190" y="208" width="2398" height="352" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Lane_09_b_di" bpmnElement="Lane_09_b" isHorizontal="true"><dc:Bounds x="190" y="560" width="2398" height="352" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Pool_09_HS_di" bpmnElement="Pool_09_HS" isHorizontal="true"><dc:Bounds x="160" y="976" width="1358" height="54" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Pool_09_THA_di" bpmnElement="Pool_09_THA" isHorizontal="true"><dc:Bounds x="1542" y="976" width="1046" height="54" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="N09_s1_di" bpmnElement="N09_s1"><dc:Bounds x="333" y="278" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="303" y="319" width="96" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="N09_a1_di" bpmnElement="N09_a1"><dc:Bounds x="517" y="248" width="192" height="96" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="N09_b1_di" bpmnElement="N09_b1"><dc:Bounds x="517" y="600" width="192" height="96" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="N09_g1_di" bpmnElement="N09_g1" isMarkerVisible="true"><dc:Bounds x="850" y="623" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="801" y="610" width="66" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="N09_b2_di" bpmnElement="N09_b2"><dc:Bounds x="1303" y="600" width="192" height="96" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="N09_b3_di" bpmnElement="N09_b3" bioc:stroke="#C2410C" bioc:fill="#FED7AA" color:background-color="#FED7AA" color:border-color="#C2410C"><dc:Bounds x="1565" y="600" width="192" height="96" /><bpmndi:BPMNLabel color:color="#431407"></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="N09_e1_di" bpmnElement="N09_e1"><dc:Bounds x="1905" y="630" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1870" y="671" width="106" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="N09_b4_di" bpmnElement="N09_b4"><dc:Bounds x="1041" y="248" width="192" height="96" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="N09_w_di" bpmnElement="N09_w"><dc:Bounds x="1374" y="271" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="1296" y="244" width="95" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="N09_m1_di" bpmnElement="N09_m1"><dc:Bounds x="1643" y="278" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1623.5" y="319" width="75" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="N09_m2_di" bpmnElement="N09_m2"><dc:Bounds x="1643" y="454" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1605" y="495" width="112" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="N09_a2_di" bpmnElement="N09_a2" bioc:stroke="#C2410C" bioc:fill="#FED7AA" color:background-color="#FED7AA" color:border-color="#C2410C"><dc:Bounds x="1827" y="248" width="192" height="96" /><bpmndi:BPMNLabel color:color="#431407"></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="N09_g2_di" bpmnElement="N09_g2" isMarkerVisible="true"><dc:Bounds x="2160" y="271" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="2094" y="244" width="83" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="N09_e2_di" bpmnElement="N09_e2"><dc:Bounds x="2429" y="454" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="2407" y="495" width="80" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="N09_s2_di" bpmnElement="N09_s2"><dc:Bounds x="333" y="806" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="303" y="847" width="96" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="N09_b5_di" bpmnElement="N09_b5" bioc:stroke="#C2410C" bioc:fill="#FED7AA" color:background-color="#FED7AA" color:border-color="#C2410C"><dc:Bounds x="517" y="776" width="192" height="96" /><bpmndi:BPMNLabel color:color="#431407"></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="N09_e3_di" bpmnElement="N09_e3"><dc:Bounds x="857" y="806" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="824" y="847" width="102" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="F_s1_a1_09_di" bpmnElement="F_s1_a1_09"><di:waypoint x="369" y="296" /><di:waypoint x="517" y="296" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_a1_b1_09_di" bpmnElement="F_a1_b1_09"><di:waypoint x="563" y="344" /><di:waypoint x="563" y="600" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_b1_g1_09_di" bpmnElement="F_b1_g1_09"><di:waypoint x="709" y="648" /><di:waypoint x="850" y="648" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_g1_b2_09_di" bpmnElement="F_g1_b2_09"><di:waypoint x="900" y="648" /><di:waypoint x="1303" y="648" /><bpmndi:BPMNLabel><dc:Bounds x="914.4" y="631" width="20" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_g1_b4_09_di" bpmnElement="F_g1_b4_09"><di:waypoint x="875" y="623" /><di:waypoint x="875" y="296" /><di:waypoint x="1041" y="296" /><bpmndi:BPMNLabel><dc:Bounds x="880" y="603.9" width="37" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_b2_b3_09_di" bpmnElement="F_b2_b3_09"><di:waypoint x="1495" y="648" /><di:waypoint x="1565" y="648" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_b3_e1_09_di" bpmnElement="F_b3_e1_09"><di:waypoint x="1757" y="648" /><di:waypoint x="1905" y="648" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_b4_w_09_di" bpmnElement="F_b4_w_09"><di:waypoint x="1233" y="296" /><di:waypoint x="1374" y="296" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_w_m1_09_di" bpmnElement="F_w_m1_09"><di:waypoint x="1424" y="296" /><di:waypoint x="1643" y="296" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_m1_a2_09_di" bpmnElement="F_m1_a2_09"><di:waypoint x="1679" y="296" /><di:waypoint x="1827" y="296" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_a2_g2_09_di" bpmnElement="F_a2_g2_09"><di:waypoint x="2019" y="296" /><di:waypoint x="2160" y="296" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_w_m2_09_di" bpmnElement="F_w_m2_09"><di:waypoint x="1399" y="321" /><di:waypoint x="1399" y="472" /><di:waypoint x="1643" y="472" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_m2_e2_09_di" bpmnElement="F_m2_e2_09"><di:waypoint x="1679" y="472" /><di:waypoint x="2429" y="472" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_g2_b2_09_di" bpmnElement="F_g2_b2_09"><di:waypoint x="2185" y="321" /><di:waypoint x="2185" y="578" /><di:waypoint x="1449" y="578" /><di:waypoint x="1449" y="600" /><bpmndi:BPMNLabel><dc:Bounds x="2190" y="326.2" width="20" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_g2_e2_09_di" bpmnElement="F_g2_e2_09"><di:waypoint x="2210" y="296" /><di:waypoint x="2447" y="296" /><di:waypoint x="2447" y="454" /><bpmndi:BPMNLabel><dc:Bounds x="2228.9" y="279" width="37" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_s2_b5_09_di" bpmnElement="F_s2_b5_09"><di:waypoint x="369" y="824" /><di:waypoint x="517" y="824" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_b5_e3_09_di" bpmnElement="F_b5_e3_09"><di:waypoint x="709" y="824" /><di:waypoint x="857" y="824" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Msg_VKS_s1_09_di" bpmnElement="Msg_VKS_s1_09"><di:waypoint x="351" y="144" /><di:waypoint x="351" y="278" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Msg_b2_VKS_09_di" bpmnElement="Msg_b2_VKS_09"><di:waypoint x="1349" y="600" /><di:waypoint x="1349" y="366" /><di:waypoint x="1281" y="366" /><di:waypoint x="1281" y="144" /><bpmndi:BPMNLabel><dc:Bounds x="1354" y="580.7" width="65" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Msg_b2_HS_09_di" bpmnElement="Msg_b2_HS_09"><di:waypoint x="1399" y="696" /><di:waypoint x="1399" y="976" /><bpmndi:BPMNLabel><dc:Bounds x="1404" y="701.2" width="65" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Msg_b3_THA_09_di" bpmnElement="Msg_b3_THA_09"><di:waypoint x="1661" y="696" /><di:waypoint x="1661" y="976" /><bpmndi:BPMNLabel><dc:Bounds x="1666" y="701.2" width="65" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Msg_b4_VKS_09_di" bpmnElement="Msg_b4_VKS_09"><di:waypoint x="1137" y="248" /><di:waypoint x="1137" y="144" /><bpmndi:BPMNLabel><dc:Bounds x="1142" y="228" width="58" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Msg_VKS_m1_09_di" bpmnElement="Msg_VKS_m1_09"><di:waypoint x="1661" y="144" /><di:waypoint x="1661" y="278" /><bpmndi:BPMNLabel><dc:Bounds x="1666" y="149.2" width="51" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Msg_VKS_s2_09_di" bpmnElement="Msg_VKS_s2_09"><di:waypoint x="301" y="144" /><di:waypoint x="301" y="754" /><di:waypoint x="351" y="754" /><di:waypoint x="351" y="806" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Msg_b5_HS_09_di" bpmnElement="Msg_b5_HS_09"><di:waypoint x="613" y="872" /><di:waypoint x="613" y="976" /><bpmndi:BPMNLabel><dc:Bounds x="618" y="878" width="58" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNShape id="Legend_09_0_di" bpmnElement="Legend_09_0" bioc:stroke="#C2410C" bioc:fill="#FED7AA" color:background-color="#FED7AA" color:border-color="#C2410C"><dc:Bounds x="160" y="1064" width="300" height="36" /><bpmndi:BPMNLabel color:color="#431407"></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Legend_09_1_di" bpmnElement="Legend_09_1" bioc:stroke="#B91C1C" bioc:fill="#FECACA" color:background-color="#FECACA" color:border-color="#B91C1C"><dc:Bounds x="490" y="1064" width="300" height="36" /><bpmndi:BPMNLabel color:color="#450A0A"></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Legend_09_2_di" bpmnElement="Legend_09_2"><dc:Bounds x="820" y="1064" width="300" height="36" /></bpmndi:BPMNShape>
+</bpmndi:BPMNPlane></bpmndi:BPMNDiagram></bpmn:definitions>

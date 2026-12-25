@@ -1,0 +1,10 @@
+_check_*.py
+_inspect_*.py
+_gh_*.py
+_add_*.py
+_find_*.py
+_extract_*.py
+_bpmn14.svg
+_bpmn_build/
+_preview-*.png
+_shots/

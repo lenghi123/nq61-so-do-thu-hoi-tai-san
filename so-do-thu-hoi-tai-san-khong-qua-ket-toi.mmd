@@ -1,0 +1,260 @@
+---
+title: QUY TRÌNH THU HỒI TÀI SẢN KHÔNG QUA KẾT TỘI (NQ 61/2026/QH16 và dự thảo TTLT ngày 23.12.2026)
+config:
+  theme: base
+  themeVariables:
+    fontFamily: "Arial, sans-serif"
+    fontSize: "15px"
+    lineColor: "#475569"
+    edgeLabelBackground: "#FFFFFF"
+  flowchart:
+    htmlLabels: true
+    wrappingWidth: 520
+    nodeSpacing: 35
+    rankSpacing: 48
+---
+flowchart TD
+
+%% ===== CHÚ GIẢI =====
+subgraph CG["CHÚ GIẢI"]
+  direction LR
+  G1["Bước đã có biểu mẫu<br/>TSKKT trong dự thảo"]:::mau
+  G2["Bước có quy định,<br/>không có biểu mẫu riêng"]:::buoc
+  G3["Bước theo BLTTDS,<br/>BLTTHS, Luật THADS"]:::luat
+  G4["CAM (C): thiếu bước hoặc thiếu<br/>biểu mẫu, đề xuất bổ sung"]:::cam
+  G5["ĐỎ (Đ): quy định<br/>chưa phù hợp"]:::do
+  G1 ~~~ G2 ~~~ G3 ~~~ G4 ~~~ G5
+end
+
+%% ===== GIAI ĐOẠN 1 =====
+subgraph S1["GIAI ĐOẠN 1. ĐỀ NGHỊ THU HỒI TỪ VỤ ÁN HÌNH SỰ (Điều 5 đến Điều 10)"]
+  A0(["Vụ án về rửa tiền, kinh tế, tham nhũng, chức vụ<br/>Hành vi phạm tội từ 01/3/2027 (Đ.5)"]):::buoc
+  A1["<b>Cơ quan THTT hình sự</b><br/>Xác minh, lập danh mục tài sản không phải vật chứng;<br/>kê biên, phong tỏa khi có căn cứ (Đ.8 k1)"]:::buoc
+  A2["<b>Cơ quan THTT hình sự</b> ra một trong các quyết định:<br/>hủy bỏ QĐ khởi tố, tạm đình chỉ, đình chỉ<br/>(NQ Đ.7, Đ.8 k1; TT Đ.8 k2)"]:::buoc
+  C1["<b>C1. Bổ sung</b> nội dung bắt buộc của quyết định:<br/>duy trì kê biên, phong tỏa theo NQ Đ.16 k2<br/>(BLTTHS 2026 Đ.142 buộc hủy bỏ khi đình chỉ)"]:::cam
+  A3{"Có tài sản thuộc<br/>phạm vi NQ Đ.6?"}:::qd
+  A4["<b>Cơ quan THTT hình sự</b> gửi văn bản đề nghị kèm hồ sơ<br/>trong 30 ngày kể từ ngày ra quyết định (Đ.9 k1)<br/><b>Mẫu 01/TSKKT</b><br/>Danh mục tài liệu chuyển giao: đề xuất Mẫu 18"]:::mau
+  A5["<b>VKS THQCT, KSĐT</b> lập văn bản đề nghị,<br/>báo cáo đánh giá nguồn gốc, dòng tiền<br/>khi VKS là cơ quan ra quyết định (Đ.10)<br/><b>Mẫu 01/TSKKT</b>"]:::mau
+  A6["<b>VKS THQCT</b> yêu cầu cơ quan THTT gửi đề nghị;<br/>cơ quan THTT thực hiện hoặc trả lời<br/>trong 05 ngày làm việc (Đ.9 k6)<br/><b>Chưa có mẫu: đề xuất Mẫu 17</b>"]:::cam
+  A7{"Cơ quan THTT<br/>phản hồi?"}:::qd
+  D2["<b>Đ2. VKS THQCT tự gửi đề nghị thay</b> (Đ.9 k6)<br/>Vướng NQ Đ.8 k2, Đ.15 k1 và TT Đ.3 k1:<br/>chủ thể đề nghị là cơ quan đã ra quyết định"]:::do
+  C2["<b>C2. Bổ sung</b> xử lý đề nghị gửi quá 30 ngày:<br/>VKS vẫn tiếp nhận, yêu cầu nêu lý do chậm"]:::cam
+  E1(["KẾT THÚC<br/>Không áp dụng NQ 61;<br/>xử lý tài sản theo BLTTHS"]):::ket
+end
+
+A0 --> A1 --> A2 --> C1 --> A3
+A3 -->|"Có"| A4
+A3 -->|"Có, VKS là cơ quan ra QĐ"| A5
+A3 -->|"Có, nhưng không gửi đề nghị"| A6
+A6 --> A7
+A7 -->|"Gửi đề nghị"| A4
+A7 -->|"Từ chối không có căn cứ"| D2
+A4 -.->|"Quá 30 ngày"| C2
+
+%% ===== GIAI ĐOẠN 2 =====
+subgraph S2["GIAI ĐOẠN 2. BIỆN PHÁP KHẨN CẤP TẠM THỜI (Điều 17, Điều 18) - có thể tiến hành trước hoặc song song với thụ lý"]
+  B1["<b>Cơ quan THTT hình sự</b> đề nghị VKS ngay sau khi ra quyết định,<br/>nếu tài sản đang bị kê biên, phong tỏa (Đ.17 k1)<br/><b>Mẫu 07/TSKKT</b>"]:::mau
+  D1["<b>Đ1. Duy trì cả tạm ngừng giao dịch</b> (Đ.17 k1, k4)<br/>NQ Đ.16 k2 chỉ cho duy trì kê biên, phong tỏa;<br/>BLTTHS 2026 Đ.117 giới hạn 02 tháng, gia hạn 02 tháng"]:::do
+  B2{"<b>VKS</b> xem xét<br/>trong 48 giờ<br/>(Đ.17 k2)"}:::qd
+  B3["<b>VKS</b> trả lời ngay, nêu rõ lý do (Đ.17 k2b)<br/><b>Chưa có mẫu: đề xuất Mẫu 20</b>"]:::cam
+  B4["<b>VKS</b> đề nghị Tòa án áp dụng BPKCTT<br/>(Đ.17 k2a, Đ.18 k1)<br/><b>Mẫu 08/TSKKT</b>"]:::mau
+  B5{"<b>Tòa án</b> quyết định<br/>trong 48 giờ<br/>(Đ.17 k3)"}:::qd
+  B6["<b>Tòa án</b> ra QĐ áp dụng BPKCTT;<br/>cơ quan THTT hình sự hủy bỏ<br/>kê biên, phong tỏa (nếu có) (Đ.17 k3, k5)"]:::buoc
+  C5["<b>C5. Bổ sung</b> BPKCTT ngay trong giai đoạn xem xét<br/>đối với tài sản <b>chưa</b> bị kê biên,<br/>trước khi thông báo thụ lý (NQ Đ.16 k1)<br/>Dùng Mẫu 08/TSKKT"]:::cam
+  C6["<b>C6. Bổ sung</b> gửi QĐ cho cơ quan THADS;<br/>cơ quan THADS ra QĐ thi hành ngay<br/>(BLTTDS Đ.139; Luật THADS 2025 Đ.33 k3b)"]:::cam
+  C7["<b>C7. Bổ sung</b> khi Tòa án không chấp nhận:<br/>VKS kiến nghị trong 03 ngày làm việc (BLTTDS Đ.140);<br/>ghi rõ đến khi nào thì hết duy trì kê biên"]:::cam
+  C8["<b>C8. Bổ sung</b> thời hạn của BPKCTT trước khởi kiện<br/>và thủ tục hủy bỏ khi ra Mẫu 03, đình chỉ xem xét<br/>hoặc hết hạn mà không khởi kiện<br/>(Đ.18 k2 mới có: không khởi kiện, rút, không còn cần thiết)<br/>Dùng Mẫu 08/TSKKT (hủy bỏ)"]:::cam
+  E2(["KẾT THÚC BPKCTT<br/>Tài sản kê biên, phong tỏa<br/>xử lý theo BLTTHS"]):::ket
+end
+
+A3 -->|"Tài sản đang bị kê biên, phong tỏa"| B1
+B1 --> B2
+B1 -.- D1
+B2 -->|"Không đề nghị"| B3
+B2 -->|"Có căn cứ, cần thiết"| B4
+B4 --> B5
+B5 -->|"Chấp nhận"| B6
+B5 -->|"Không chấp nhận"| C7
+C5 --> B4
+B6 --> C6 --> C8
+C7 -.->|"Kiến nghị được chấp nhận"| B6
+
+%% ===== GIAI ĐOẠN 3 =====
+subgraph S3["GIAI ĐOẠN 3. TIẾP NHẬN, THỤ LÝ ĐỀ NGHỊ TẠI VIỆN KIỂM SÁT (Điều 7, 11, 12, 13)"]
+  T1["<b>VKS có thẩm quyền</b> ghi Sổ tiếp nhận trong ngày;<br/>kiểm tra hồ sơ trong 05 ngày làm việc (Đ.12 k1, k2)"]:::buoc
+  T2{"Kết quả<br/>kiểm tra?"}:::qd
+  D3["<b>Đ3. Chuyển hồ sơ cho VKS có thẩm quyền</b><br/>Đ.11 k4: 03 ngày làm việc, trong khi Đ.12 k2: 05 ngày làm việc;<br/>Đ.11 k4 ghi 'phải chuyển', NQ Đ.10 ghi 'có thể'<br/><b>Chưa có mẫu: đề xuất Mẫu 19</b>"]:::do
+  T4["<b>VKS</b> yêu cầu bổ sung hồ sơ;<br/>cơ quan đề nghị bổ sung trong 10 ngày (Đ.12 k2b)<br/><b>Mẫu 02/TSKKT</b>"]:::mau
+  C3["<b>C3. Bổ sung</b> hậu quả khi quá 10 ngày không bổ sung<br/>và cách tính thời hạn 03 tháng khi hồ sơ phải bổ sung<br/>(NQ Đ.17 k1 tính từ ngày nhận văn bản đề nghị)"]:::cam
+  T5["<b>VKS</b> thông báo không đủ căn cứ,<br/>nêu rõ lý do (Đ.12 k3)<br/><b>Mẫu 03/TSKKT</b>"]:::mau
+  T6["<b>VKS thụ lý</b> đề nghị (Đ.12 k2a)"]:::buoc
+  T7["<b>Viện trưởng VKS</b> phân công KSV, KTV<br/>ngay sau khi thụ lý (Đ.13 k1)<br/><b>Mẫu 05/TSKKT</b>"]:::mau
+  D4["<b>Đ4. Thông báo và đăng tải việc thụ lý</b><br/>trong 05 ngày làm việc (Đ.12 k4) - <b>Mẫu 04/TSKKT</b><br/>Tài sản chưa bị kê biên thì có nguy cơ bị tẩu tán,<br/>vì Đ.18 k1 chỉ cho đề nghị BPKCTT từ khi khởi kiện"]:::do
+  C4["<b>C4. Bổ sung</b> thủ tục xem xét lại Mẫu 03, Mẫu 12<br/>theo đề nghị của cơ quan đã đề nghị<br/>(Đ.34 mới có khiếu nại, tố cáo)<br/><b>Đề xuất Mẫu 25</b>"]:::cam
+end
+
+A4 --> T1
+A5 --> T1
+C2 --> T1
+D2 --> T1
+T1 --> T2
+T2 -->|"Không thuộc thẩm quyền"| D3
+D3 -->|"VKS nhận hồ sơ kiểm tra lại"| T1
+T2 -->|"Hồ sơ chưa đủ"| T4
+T4 -->|"Đã bổ sung"| T1
+T4 -.->|"Quá hạn"| C3
+C3 -.-> T5
+T2 -->|"Không đủ căn cứ"| T5
+T5 -.-> C4
+C4 -.->|"Chấp nhận"| T6
+T2 -->|"Đủ căn cứ, đúng thẩm quyền"| T6
+T6 --> T7
+T6 -->|"Tài sản chưa bị kê biên"| C5
+T6 --> D4
+
+%% ===== GIAI ĐOẠN 4 =====
+subgraph S4["GIAI ĐOẠN 4. KIỂM TRA, XÁC MINH, QUYẾT ĐỊNH KHỞI KIỆN (Điều 14 đến Điều 21) - 03 tháng, gia hạn 01 lần không quá 02 tháng"]
+  X1["<b>Đơn vị kiểm sát dân sự</b> chủ trì,<br/>đơn vị THQCT phối hợp xác minh (Đ.13, Đ.14)"]:::buoc
+  X2["<b>VKS</b> yêu cầu cung cấp thông tin, tài liệu;<br/>cơ quan, tổ chức: 10 ngày; Công an: 07 ngày làm việc<br/>(Đ.15, Đ.16) - <b>Mẫu 06/TSKKT</b>"]:::mau
+  D5["<b>Đ5. Giám định, định giá, lấy lời khai, đối chất,<br/>thẩm định tại chỗ, ủy thác</b> (Đ.14 k2)<br/>Dự thảo dẫn 'mẫu kèm theo TTLT' nhưng danh mục không có<br/><b>Đề xuất bộ Mẫu 22</b>"]:::do
+  C9["<b>C9. Bổ sung</b> trình tự với tài sản ở nước ngoài:<br/>VKS đề nghị Bộ Tư pháp tương trợ dân sự, Bộ Công an truy tìm<br/>(Đ.36 k3, Đ.38 k3 mới nêu trách nhiệm)"]:::cam
+  C10["<b>C10. Bổ sung</b> bước kết thúc xác minh:<br/>báo cáo kết quả, đề xuất hướng giải quyết<br/><b>Đề xuất Mẫu 21</b>"]:::cam
+  C11["<b>C11. Bổ sung</b> thời hạn báo cáo, trả lời của VKS cấp trên<br/>khi giá trị tài sản thay đổi làm đổi thẩm quyền (Đ.7 k2)<br/>Dùng Mẫu 19 đề xuất"]:::cam
+  X5["<b>Viện trưởng VKS</b> gia hạn 01 lần,<br/>không quá 02 tháng (Đ.20 k1)<br/><b>Mẫu 11/TSKKT</b>"]:::mau
+  D7["<b>Đ7. 'Tạm dừng việc xem xét'</b><br/>chỉ có ở tên Đ.21, không có căn cứ, thủ tục, mẫu;<br/>NQ 61 không quy định tạm dừng"]:::do
+  C12["<b>C12. Bổ sung</b> nghĩa vụ báo cho VKS đang thụ lý<br/>khi vụ án phục hồi hoặc QĐ đình chỉ bị hủy<br/><b>trước</b> khi khởi kiện (Đ.28 k1 chỉ nói đã khởi kiện)<br/><b>Đề xuất Mẫu 23</b>"]:::cam
+  X7["<b>VKS</b> đình chỉ việc xem xét, chuyển trả hồ sơ (Đ.21 k2)<br/>gửi trong 03 ngày làm việc - <b>Mẫu 12/TSKKT</b>"]:::mau
+  X8{"Kết luận<br/>xác minh?"}:::qd
+  X9["<b>VKS</b> ra QĐ không khởi kiện (Đ.21 k1)<br/>gửi trong 03 ngày làm việc - <b>Mẫu 12/TSKKT</b>"]:::mau
+  K1["<b>VKS cấp trên</b> phân công VKS khu vực khởi kiện,<br/>chuyển hồ sơ trong 15 ngày (Đ.19 k1)<br/><b>Mẫu 13/TSKKT</b>"]:::mau
+  D6["<b>Đ6. Còn dưới 15 ngày thì kéo dài đủ 15 ngày</b> (Đ.19 k2)<br/>Có thể vượt trần 03 + 02 tháng của NQ Đ.17 k1;<br/>dẫn sai 'khoản 1 Điều 19', đúng là khoản 1 Điều 20"]:::do
+  K3{"Xác định được<br/>bị đơn?<br/>(NQ Đ.17 k2)"}:::qd
+  K4["<b>Viện trưởng VKS</b> ra QĐ khởi kiện<br/>vụ án dân sự (Đ.20 k1, k2)<br/><b>Mẫu 09/TSKKT</b>"]:::mau
+  K5["<b>Viện trưởng VKS</b> ra văn bản yêu cầu<br/>giải quyết việc dân sự (Đ.20 k1, k2)<br/><b>Mẫu 10/TSKKT</b>"]:::mau
+  K6["<b>VKS</b> gửi Tòa án khu vực có thẩm quyền kèm chứng cứ<br/>trong 03 ngày làm việc; gửi bản sao cho các bên<br/>(Đ.20 k3, Đ.22)"]:::buoc
+end
+
+T7 --> X1
+D4 --> X1
+X1 --> X2 --> C10
+X1 --> D5 --> C10
+X1 -->|"Tài sản ở nước ngoài"| C9 --> C10
+X1 -.->|"Giá trị thay đổi"| C11
+C11 -.->|"Chuyển vụ việc"| D3
+X1 -.->|"Phức tạp, bất khả kháng"| X5
+X5 -.-> C10
+X1 -.- D7
+X1 -.->|"Vụ án hình sự phục hồi"| C12
+C12 --> X7
+C10 --> X8
+X8 --->|"Không có căn cứ"| X9
+X9 -.-> C4
+X9 -->|"Nếu đã có BPKCTT"| C8
+X7 -->|"Nếu đã có BPKCTT"| C8
+T5 -->|"Nếu đã có BPKCTT"| C8
+X8 -->|"Có căn cứ, VKS cấp trên<br/>phân công cấp khu vực"| K1
+K1 --> D6 --> K3
+X8 -->|"Có căn cứ, tự khởi kiện"| K3
+K3 -->|"Có"| K4 --> K6
+K3 -->|"Không"| K5 --> K6
+
+%% ===== GIAI ĐOẠN 5 =====
+subgraph S5["GIAI ĐOẠN 5. THỤ LÝ, GIẢI QUYẾT TẠI TÒA ÁN KHU VỰC (Điều 22 đến Điều 29)"]
+  L1{"<b>Tòa án</b> xử lý trong<br/>05 ngày làm việc<br/>(Đ.23 k1)"}:::qd
+  L2["<b>VKS</b> bổ sung, làm rõ<br/>trong 10 ngày (Đ.23 k1b)"]:::buoc
+  L3["<b>Tòa án</b> chuyển hồ sơ đúng thẩm quyền, báo VKS (Đ.23 k1c)<br/>Không thống nhất: VKS cấp trên có ý kiến<br/>trong 15 ngày (Đ.22 k4)"]:::buoc
+  C13["<b>C13. Bổ sung</b> trường hợp Tòa án trả lại hồ sơ<br/>vì lý do khác lý do chứng cứ (Đ.23 k2)<br/>và quyền kiến nghị của VKS (BLTTDS Đ.194)"]:::cam
+  L4["<b>Tòa án</b> thụ lý; trong 03 ngày làm việc thông báo và<br/>đăng tải trên Cổng TTĐT TANDTC (Đ.24)"]:::buoc
+  L5["<b>VKS</b> gửi QĐ phân công KSV tham gia phiên tòa, phiên họp<br/>trong 05 ngày làm việc từ khi nhận thông báo (Đ.27 k1)<br/><b>Mẫu 14/TSKKT</b>"]:::mau
+  D8["<b>Đ8. Cấm bị đơn phản tố đòi Nhà nước thanh toán,<br/>bồi thường</b> (Đ.26 k1); ấn định 30 ngày gửi<br/>yêu cầu độc lập (Đ.24 k2)<br/>Thông tư hạn chế quyền do luật định<br/>(BLTTDS Đ.200, 201; NQ Đ.4 k3, Đ.18 k3)"]:::do
+  L6["<b>Tòa án</b> chuẩn bị xét xử, xét đơn; kiểm tra việc<br/>giao nộp chứng cứ; không hòa giải (Đ.25, Đ.26 k1)<br/>Thời hạn theo BLTTDS Đ.203, Đ.366"]:::luat
+  C14["<b>C14. Bổ sung</b> khi việc dân sự xác định được bị đơn:<br/>Tòa án đình chỉ, chuyển hồ sơ để VKS khởi kiện (NQ Đ.17 k2)<br/>Cần quy định thời hạn ra Mẫu 09 và giữ nguyên BPKCTT"]:::cam
+  D9["<b>Đ9. 'Công nhận' tự nguyện giao nộp</b> (Đ.26 k2)<br/>BLTTDS Đ.212 công nhận trên cơ sở hòa giải,<br/>mà Đ.26 k1 loại trừ hòa giải: chưa rõ thủ tục<br/><b>Đề xuất Mẫu 24</b>"]:::do
+  D10["<b>Đ10. Thay đổi, rút yêu cầu phải do Viện trưởng quyết định</b><br/>(Đ.27 k3) - <b>Mẫu 15/TSKKT</b><br/>NQ Đ.19 k4 giao quyền này cho KSV tại phiên tòa"]:::do
+  L7["<b>Tòa án</b> mở phiên tòa, phiên họp<br/>KSV công bố, trình bày chứng cứ, tranh luận<br/>(NQ Đ.19; TT Đ.27 k2)"]:::buoc
+  L8["<b>Tòa án</b> ra bản án, quyết định sơ thẩm: tài sản thu hồi,<br/>BPKCTT, quyền của người thứ ba ngay tình (Đ.29)"]:::buoc
+end
+
+subgraph S5B["KHI VỤ ÁN HÌNH SỰ ĐƯỢC PHỤC HỒI SAU KHỞI KIỆN (Điều 28)"]
+  H1["<b>Cơ quan ra QĐ phục hồi</b> thông báo VKS, Tòa án<br/>trong 03 ngày làm việc (Đ.28 k1)<br/><b>Chưa có mẫu: đề xuất Mẫu 23</b>"]:::cam
+  H2["<b>Tòa án</b> tạm đình chỉ vụ việc dân sự;<br/>duy trì BPKCTT đến khi có biện pháp hình sự (Đ.28 k2)"]:::buoc
+  H3{"Kết quả vụ án<br/>hình sự?"}:::qd
+  H4["<b>Tòa án</b> đình chỉ giải quyết<br/>vụ việc dân sự (Đ.28 k3)"]:::buoc
+  C15["<b>C15. Bổ sung</b> cơ quan phải báo Tòa án, VKS kết quả hình sự<br/>và thời hạn Tòa án ra QĐ tiếp tục giải quyết (Đ.28 k3, k4)<br/><b>Dùng Mẫu 23 đề xuất</b>"]:::cam
+  E3(["KẾT THÚC<br/>vụ việc dân sự"]):::ket
+end
+
+K6 --> L1
+L1 -->|"Cần làm rõ"| L2 --> L1
+L1 -->|"Không thuộc thẩm quyền"| L3
+L3 -->|"Tòa án có thẩm quyền"| L1
+L1 -.->|"Trả lại"| C13
+C13 -.->|"Kiến nghị được chấp nhận"| L4
+L1 -->|"Đủ điều kiện"| L4
+L4 --> L5 --> L6
+L4 -.- D8
+D8 -.-> L6
+L6 --> L7 --> L8
+L6 -->|"Việc dân sự có bị đơn"| C14
+C14 -->|"Khởi kiện lại"| K4
+L6 -->|"Tự nguyện giao nộp"| D9
+L6 -->|"Thay đổi, rút"| D10
+D10 -->|"Thay đổi, rút một phần"| L7
+D10 -->|"Rút toàn bộ"| H4
+L6 -->|"Vụ án hình sự phục hồi"| H1
+H1 --> H2 --> H3
+H3 -->|"Đã giải quyết toàn bộ tài sản"| H4
+H3 -->|"Còn tài sản hoặc lại đình chỉ"| C15
+C15 --> L6
+
+%% ===== GIAI ĐOẠN 6 =====
+subgraph S6["GIAI ĐOẠN 6. PHÚC THẨM, THI HÀNH ÁN, XỬ LÝ TÀI SẢN (Điều 29 đến Điều 34)"]
+  C16["<b>C16. Bổ sung</b> phân định kháng cáo, kháng nghị<br/>khi VKS cấp tỉnh, VKSNDTC khởi kiện tại Tòa án khu vực<br/>và xử lý khi vụ án phục hồi ở cấp phúc thẩm<br/>(Đ.29 k3 chỉ dẫn chiếu BLTTDS)"]:::cam
+  P1["<b>Tòa án cấp tỉnh</b> xét xử phúc thẩm<br/>(BLTTDS)"]:::luat
+  P2{"Thu hồi tài sản?"}:::qd
+  U1["<b>Cơ quan THADS</b> chủ động ra QĐ thi hành án<br/>trong 05 ngày làm việc (Đ.30)"]:::buoc
+  U2["<b>Cơ quan đang quản lý tài sản</b> chuyển tiền,<br/>bàn giao trong 10 ngày làm việc (Đ.31)<br/><b>Mẫu 16/TSKKT</b>"]:::mau
+  D11["<b>Đ11. Tài sản số theo BLTTHS Đ.111 k3đ</b> (Đ.31 k3)<br/>Điều này áp dụng cho vật chứng, trong khi<br/>TT Đ.6 k2 loại trừ vật chứng"]:::do
+  C17["<b>C17. Bổ sung</b> khi tài sản không còn, hư hỏng, giảm giá trị<br/>ở giai đoạn thi hành án: thu giá trị tương đương<br/>(NQ Đ.6 k2; TT Đ.29 k1a)"]:::cam
+  U3["<b>Cơ quan THADS</b> nộp ngân sách, bàn giao cho cơ quan<br/>nhà nước hoặc bán đấu giá (Đ.32)"]:::buoc
+  U4["<b>VKS cùng cấp</b> kiểm sát thi hành án;<br/><b>VKS đã khởi kiện</b> theo dõi kết quả (Đ.33)"]:::buoc
+  C18["<b>C18. Bổ sung</b> hoàn trả tài sản khi bản án, quyết định<br/>bị hủy, sửa sau thi hành; nối với bồi thường nhà nước (Đ.34 k2)"]:::cam
+  E4(["KẾT THÚC<br/>Tài sản đã thu hồi không xử lý lại<br/>khi vụ án hình sự phục hồi (NQ Đ.4 k4)"]):::ket
+  E5(["KẾT THÚC<br/>Trả lại tài sản"]):::ket
+end
+
+L8 --> C16
+C16 -->|"Có kháng cáo, kháng nghị"| P1 --> P2
+C16 -->|"Không có, đã có hiệu lực"| P2
+D9 -->|"QĐ có hiệu lực"| U1
+P2 -->|"Có"| U1
+U1 --> U2 --> U3 --> U4
+U2 -->|"Tài sản số"| D11 --> U3
+U2 -->|"Không còn tài sản"| C17 --> U3
+U4 -.->|"Bản án bị hủy, sửa"| C18
+
+U4 --> E4
+P2 -->|"Không, hủy bỏ BPKCTT"| E5
+A3 -->|"Không"| E1
+A7 -->|"Từ chối có căn cứ"| E1
+B3 --> E2
+C8 -->|"Đã hủy bỏ"| E2
+H4 --> E3
+
+CG ~~~ A0
+
+classDef buoc fill:#FFFFFF,stroke:#475569,stroke-width:1.5px,color:#0F172A
+classDef mau fill:#DBEAFE,stroke:#1D4ED8,stroke-width:1.5px,color:#0F172A
+classDef luat fill:#E5E7EB,stroke:#6B7280,stroke-width:1.5px,color:#0F172A
+classDef qd fill:#F8FAFC,stroke:#334155,stroke-width:2px,color:#0F172A
+classDef cam fill:#FDBA74,stroke:#C2410C,stroke-width:2.5px,color:#0F172A
+classDef do fill:#FCA5A5,stroke:#B91C1C,stroke-width:3px,color:#0F172A
+classDef ket fill:#0F172A,stroke:#0F172A,color:#FFFFFF
+style CG fill:#FFFFFF,stroke:#94A3B8
+style S1 fill:#F8FAFC,stroke:#94A3B8
+style S2 fill:#F8FAFC,stroke:#94A3B8
+style S3 fill:#F8FAFC,stroke:#94A3B8
+style S4 fill:#F8FAFC,stroke:#94A3B8
+style S5 fill:#F8FAFC,stroke:#94A3B8
+style S5B fill:#F8FAFC,stroke:#94A3B8
+style S6 fill:#F8FAFC,stroke:#94A3B8
